@@ -76,7 +76,16 @@
       "language": "javascript",
       "path": "extension/page-api.js",
       "test_script": "page-api-tests",
-      "actions": {}
+      "actions": {
+        "validate": {
+          "operation": "check.page-api",
+          "tool": "node",
+          "argv": [
+            "--check",
+            "extension/page-api.js"
+          ]
+        }
+      }
     },
     {
       "id": "page-api-tests",

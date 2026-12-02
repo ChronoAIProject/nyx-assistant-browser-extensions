@@ -81,6 +81,7 @@
     },
     "test:page-api-tests": {
       "operations": [
+        "check.page-api",
         "test.page-api"
       ],
       "timeout_seconds": 60,
