@@ -38,4 +38,4 @@ uvx --from copier==9.19.1 copier update --defaults --vcs-ref :current: --answers
 
 若最后一次成功的本地完整检查报告也应到期，在同一条命令加上 `-d 'expire_local_check_slots=[".chrono-harness/state/collection/check.json"]'`，将示例路径换成本仓登记的实际报告路径。默认列表为空。需要长期使用的结果应在窗口内转入持久存储。
 
-本仓的机器登记在 [.chrono-harness/FILEMAP.json](FILEMAP.json)。首次设置的证明可用 sh .chrono-harness/verification/check.sh 验证。
+本仓的机器登记在 [.chrono-harness/FILEMAP.json](FILEMAP.json)。安装后在开发工作树运行 `mise exec -- chrono-harness check`。PR 和 dev 推送运行同一个文件检查。
