@@ -1,4 +1,4 @@
-_commit: v0.1.39
+_commit: v0.1.55
 _src_path: gh:chrono-harness/chrono-harness-copier
 dev_branch: "dev"
 features:
@@ -33,7 +33,7 @@ publisher_workflow: Release
 release_plan: {}
 repository: "ChronoAIProject/nyx-assistant-browser-extensions"
 required_check: check
-tool_install_channels: preview
+tool_install_channels: stable
 tool_versions: {}
-host_release_artifact: {"version": "0.1.1", "linux_sha256": "8fd9f01086ad928167f2a6a0db1f6277ffc9c60cbfaf5b1994de946044040058", "macos_sha256": "ff5dd4a2943b672b7fd2f1450c4a1e27dd181cbefe12536c92c75a06dd84d63e"}
-install_resolver_artifact: {"version": "0.1.1", "linux_sha256": "8fd9f01086ad928167f2a6a0db1f6277ffc9c60cbfaf5b1994de946044040058", "macos_sha256": "ff5dd4a2943b672b7fd2f1450c4a1e27dd181cbefe12536c92c75a06dd84d63e"}
+host_release_artifact: {"version": "0.1.15", "linux_sha256": "13cc8a4f0992f04c5f02da11933b433ad2772895cd161efc90b90be583bb32ac", "macos_sha256": "705cf0996404485bd53c6d9622f0903a010c3e555c58852b1949c48d5a43b21a"}
+install_resolver_artifact: {"version": "0.1.15", "linux_sha256": "13cc8a4f0992f04c5f02da11933b433ad2772895cd161efc90b90be583bb32ac", "macos_sha256": "705cf0996404485bd53c6d9622f0903a010c3e555c58852b1949c48d5a43b21a"}
