@@ -89,7 +89,9 @@ window.nyxPageAPI = {
           <div class="terminal"><div class="terminal-bar"><span>JavaScript</span><button type="button" class="copy" data-copy="api-snippet" data-done="已复制" data-error="请选择并复制文字" hidden>复制</button></div><pre><code id="api-snippet"></code></pre></div>
           <button type="button" id="run-api" class="btn primary">在本页运行 get_release</button>
           <output id="api-output" aria-live="polite"></output>
-          <p>要在 Nyx 中试用，请在此页点击工具栏的 Nyx 图标并连接 NyxID。选择「网站 API」，勾选 <code>get_release</code>，点击「启用所选 API」。然后提问「请调用 get_release，告诉我已发布的版本及最低 Chrome 版本」。切换标签页、页面导航、关闭侧边栏或点击「停用网站 API」都会结束授权。</p>
+          <p>本页按钮用网站自己的会话读取公开版本，无需登录。它不会给侧栏授权，也不会检查本机安装的扩展。<a href="https://github.com/ChronoAIProject/nyx-assistant-browser-extensions#下载后核对三个版本">核对扩展、内置挂件和页面协议</a></p>
+          <p>要让侧栏查询，请在本页点击工具栏的 Nyx 图标并连接 NyxID。选择「网站 API」，勾选 <code>get_release</code>，点击「启用所选 API」。只有获准的回调可用，网站仍按自己的会话检查权限。可提问「请调用 get_release，告诉我已发布的版本及最低 Chrome 版本」。</p>
+          <p>停用网站 API、切换标签页、刷新、导航或关闭侧栏都会结束本次批准。回到目标页后，重新点击 Nyx 图标，在「网站 API」中再次勾选并启用。</p>
           <details><summary>回调约定及限制</summary><p>为每个操作取唯一的名称，说明它会读取或修改什么。用 string、number 或 boolean 声明每个必填参数。回调返回 JSON 值或对应的 Promise。它使用网页自身的登录身份，服务端仍需校验权限，涉及重要变更时由网站确认。</p><p>最多登记 16 个操作，每个最多 16 个参数。名称以英文字母开头，只含英文字母、数字或下划线，最多 48 个字符。描述最多 512 字符，字符串参数最多 2,048 字符，序列化结果最多 32,768 字符，整份声明限 16,384 字符。调用超过 15 秒时，请先在网站上核对结果。</p></details>
         </section>
         <h3>从源码运行</h3>

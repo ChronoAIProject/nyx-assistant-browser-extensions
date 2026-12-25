@@ -26,6 +26,18 @@
 
 网站开发者在顶层页面设置 `window.nyxPageAPI = { version: 1, tools: [...] }`，也可以在自己网站的设置开关开启时登记。每个操作定义名称、描述、参数和回调。用户在该标签页点击 Nyx 图标，连接 NyxID，进入「网站 API」，勾选操作后点击「启用所选 API」。Nyx 调用选中的回调，使用网页自身的会话访问后端。切换标签页、页面导航或关闭侧边栏都会结束授权。官网两种语言的接入指南均提供可复制并直接运行的版本查询示例。[中文示例](https://chronoaiproject.github.io/nyx-assistant-browser-extensions/#website-api) · [English example](https://chronoaiproject.github.io/nyx-assistant-browser-extensions/en/#website-api)
 
+### 下载后核对三个版本
+
+以 [v0.5.0 的 ZIP](https://github.com/ChronoAIProject/nyx-assistant-browser-extensions/releases/tag/v0.5.0) 为例。先点示例页的「在本页运行 get_release」，它读取网站的 `release.json`，无需安装扩展。要查本机装的是哪版，请打开 `chrome://extensions/`。
+
+| 要查的内容 | 在哪里看 | 此版本的结果 |
+| --- | --- | --- |
+| 扩展及最低 Chrome 版本 | 解压后的 `manifest.json` 中的 `version`、`minimum_chrome_version` | 0.5.0、116 |
+| 随包挂件 | 比对 `vendor/nyx-widget.js` 与 [SDK v0.2.0](https://github.com/ChronoAIProject/nyx-assistant-sdk/releases/tag/v0.2.0) 的同名附件 | SHA-256 为 `729082eb43d55fb5684c1b3542ec9a21a8caa7d92ff855b5fea65da9868ea822` |
+| 网站声明的协议 | 在顶层页面查看 `window.nyxPageAPI.version` | 数字 `1` |
+
+[这次打包](https://github.com/ChronoAIProject/nyx-assistant-browser-extensions/actions/runs/46009857376)使用提交 [42c1483](https://github.com/ChronoAIProject/nyx-assistant-browser-extensions/tree/42c14834f30cbd158a76118c83aacc9636453f69/extension)，ZIP 的 SHA-256 为 `921e761f021538395a22a555387ebd2161beb0e9f1a2ff1e20ca590206390616`。Pages 随开发分支更新，重新打包的时间戳也可能改变 ZIP 摘要。若下载结果不同，先核对[最近成功的发布作业](https://github.com/ChronoAIProject/nyx-assistant-browser-extensions/actions/workflows/chrome-extension.yml)及其提交，再对照解压后的清单和挂件。可用 `sha256sum 文件名` 分别计算摘要。
+
 ## 维护与验收
 
 扩展、官网或打包工作流有变更时，GitHub Actions 会为面向 `dev` 的 PR 和合入 `dev` 的提交生成 ZIP。登录 GitHub 可在运行的 **Artifacts** 中下载该次产物，保留 30 天。`dev` 的成功部署会更新中英文官网及其公开下载，站点提供与该次 CI 相同的 ZIP。需要重新发布时，在工作流页面选择 **Run workflow** 并运行 `dev` 分支。[打开扩展下载与发布工作流](https://github.com/ChronoAIProject/nyx-assistant-browser-extensions/actions/workflows/chrome-extension.yml?query=branch%3Adev)
